@@ -1,0 +1,148 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Dark theme (default) ───────────────────────────────────────────────── */
+:root {
+  --bg:      #08090B;
+  --surface: #0F1115;
+  --card:    #14171D;
+  --border:  #1E2530;
+  --text:    #EDF0F4;
+  --muted:   #5A6478;
+  --dim:     #8A96A8;
+  --accent:  #E8FF47;
+  --red:     #FF4444;
+  --orange:  #FF8C42;
+  --green:   #2EE89A;
+  --blue:    #4DA8FF;
+  --purple:  #A78BFA;
+  --shadow:  rgba(0,0,0,0.4);
+  --score-grad: linear-gradient(135deg,#0D1B3E 0%,#152040 50%,#0A1628 100%);
+  --token-grad: linear-gradient(135deg,#0D1B3E 0%,#152040 100%);
+}
+
+/* ── Light theme ─────────────────────────────────────────────────────────── */
+:root.light {
+  --bg:      #F4F5F7;
+  --surface: #FFFFFF;
+  --card:    #FFFFFF;
+  --border:  #DDE1E8;
+  --text:    #0F1115;
+  --muted:   #7A8499;
+  --dim:     #9CA3AF;
+  --accent:  #C8DF00;
+  --red:     #E53535;
+  --orange:  #E07030;
+  --green:   #16A872;
+  --blue:    #2A7DD8;
+  --purple:  #7C5FD8;
+  --shadow:  rgba(0,0,0,0.1);
+  --score-grad: linear-gradient(135deg,#1A3060 0%,#1E4080 50%,#152850 100%);
+  --token-grad: linear-gradient(135deg,#1A3060 0%,#1E4080 100%);
+}
+
+* { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Barlow', sans-serif;
+  overscroll-behavior: none;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+/* Smooth theme transition on all elements */
+*, *::before, *::after {
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.15s ease;
+}
+/* But NOT on animations */
+.live-dot, .animate-spin, .typing-dot, .sos-ping {
+  transition: none !important;
+}
+
+::-webkit-scrollbar { display: none; }
+* { scrollbar-width: none; }
+
+/* ── Animations ─────────────────────────────────────────────────────────── */
+@keyframes livePulse {
+  0%,100% { opacity:1; transform:scale(1); }
+  50%      { opacity:0.35; transform:scale(0.8); }
+}
+.live-dot { animation: livePulse 1.4s infinite; }
+
+@keyframes slideUp {
+  from { opacity:0; transform:translateY(14px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+.slide-up { animation: slideUp 0.28s ease both; }
+
+@keyframes fadeIn {
+  from { opacity:0; }
+  to   { opacity:1; }
+}
+.fade-in { animation: fadeIn 0.22s ease both; }
+
+@keyframes typingDot {
+  0%,60%,100% { opacity:0.2; transform:translateY(0); }
+  30%          { opacity:1;   transform:translateY(-4px); }
+}
+.typing-dot:nth-child(1) { animation: typingDot 1.2s infinite 0s; }
+.typing-dot:nth-child(2) { animation: typingDot 1.2s infinite 0.2s; }
+.typing-dot:nth-child(3) { animation: typingDot 1.2s infinite 0.4s; }
+
+@keyframes sosPing {
+  0%   { box-shadow: 0 0 0 0 rgba(255,68,68,0.45); }
+  70%  { box-shadow: 0 0 0 14px rgba(255,68,68,0); }
+  100% { box-shadow: 0 0 0 0 rgba(255,68,68,0); }
+}
+.sos-ping { animation: sosPing 1.6s infinite; }
+
+@keyframes tickFlash {
+  0%   { opacity:1; }
+  30%  { opacity:0.5; }
+  100% { opacity:1; }
+}
+.tick-flash { animation: tickFlash 0.4s ease; }
+
+/* ── Responsive: tablet/desktop sidebar effect ───────────────────────────── */
+@media (min-width: 520px) {
+  /* Outer bg becomes a subtle contrast so the app column reads as a card */
+  body { background: var(--bg); }
+}
+
+/* ── Safe area for notch phones ─────────────────────────────────────────── */
+.pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+
+/* ── Wait badge legend ───────────────────────────────────────────────────── */
+.wait-legend {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.wait-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+/* ── Tablet / desktop: show app as centred phone card ───────────────────── */
+@media (min-width: 520px) {
+  .app-outer {
+    background: var(--surface) !important;
+    padding: 24px 0;
+    min-height: 100dvh;
+    align-items: flex-start !important;
+  }
+  .app-column {
+    border-radius: 24px;
+    overflow: hidden;
+    min-height: calc(100dvh - 48px) !important;
+    max-height: calc(100dvh - 48px);
+    box-shadow: 0 8px 48px var(--shadow), 0 0 0 1px var(--border) !important;
+  }
+}

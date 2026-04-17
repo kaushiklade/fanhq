@@ -1,0 +1,11 @@
+.env
+*.pyc
+__pycache__/
+.pytest_cache/
+serviceAccountKey.json
+*.json
+!package.json
+.venv/
+venv/
+dist/
+build/
