@@ -48,6 +48,88 @@ We use an **Offline-First SVG Mapping System** that:
 
 ---
 
+## 🌟 App Features (for Screenshots)
+
+Below is a detailed breakdown of FanHQ's core features. 
+
+
+<table width="100%">
+  <tr>
+    <td width="70%" valign="top">
+      <h3>1. Smart Onboarding & Ticket Import</h3>
+      <p>The onboarding flow is designed to be frictionless. Fans can paste their booking confirmation directly from Gmail or Google Wallet, and the app automatically parses their block and seat information.</p>
+    </td>
+    <td width="30%" valign="top" align="center">
+      <img src="images/onboarding.png" width="250" />
+    </td>
+  </tr>
+  <tr>
+    <td width="70%" valign="top">
+      <h3>2. Live Match Dashboard (Home)</h3>
+      <p>The Home screen serves as the main dashboard during a match. It features a persistent status strip and a live scorecard during the "LIVE" phase.</p>
+      <ul>
+        <li><b>KPI Strip</b>: Shows real-time crowd levels for gates, food, washrooms, and parking, color-coded based on wait times.</li>
+      </ul>
+    </td>
+    <td width="30%" valign="top" align="center">
+      <img src="images/home.png" width="250" />
+    </td>
+  </tr>
+  <tr>
+    <td width="70%" valign="top">
+      <h3>3. Food & Beverages</h3>
+      <p>Fans avoid long queues by seeing precisely which stalls are nearest to their seat and the current estimated wait times.</p>
+      <ul>
+        <li><b>Dietary Filters</b>: Multi-select filters for Veg, Vegan, Jain, etc. ensuring fans only see food they can eat.</li>
+      </ul>
+    </td>
+    <td width="30%" valign="top" align="center">
+      <img src="images/food.png" width="250" />
+    </td>
+  </tr>
+  <tr>
+    <td width="70%" valign="top">
+      <h3>4. Smart SOS & Emergencies</h3>
+      <p>Phase-gated emergency pings allow fans to report issues directly to the stadium control room.</p>
+      <ul>
+        <li>Fans select a category (Medical, Security, etc.) and submit a ping.</li>
+        <li>They receive real-time updates and an ETA when the request is acknowledged.</li>
+      </ul>
+    </td>
+    <td width="30%" valign="top" align="center">
+      <img src="images/sos.png" width="250" />
+    </td>
+  </tr>
+  <tr>
+    <td width="70%" valign="top">
+      <h3>5. Transport & Parking</h3>
+      <p>Getting to and from the stadium is made easy with personalized directions and integration with Google Maps.</p>
+      <ul>
+        <li><b>Parking Occupancy</b>: Real-time zone maps show how full the parking lots are.</li>
+        <li><b>Transport Deep Links</b>: One-tap navigation to the nearest Metro, Cab pick-up, or Bus stop using Google Maps.</li>
+      </ul>
+    </td>
+    <td width="30%" valign="top" align="center">
+      <img src="images/transport-parking.png" width="250" />
+    </td>
+  </tr>
+  <tr>
+    <td width="70%" valign="top">
+      <h3>6. AI-Powered Assistant</h3>
+      <p>A built-in chatbot powered by Gemini provides contextual answers based on the user's seat, live KPIs, and the phase of the match.</p>
+      <ul>
+        <li>Includes quick-prompt chips (e.g., "Where is Veg food?").</li>
+        <li>Capable of offline-fallback keyword matching if the network drops.</li>
+      </ul>
+    </td>
+    <td width="30%" valign="top" align="center">
+      <img src="images/assistant.png" width="250" />
+    </td>
+  </tr>
+</table>
+
+---
+
 ## 📋 Assumptions Made
 
 - **Block-Level Accuracy**: We assume stadium navigation is best served by "Block" (e.g., Block A, Block B) rather than precise GPS, which is notoriously unreliable inside concrete stadium bowls.
