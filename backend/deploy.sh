@@ -7,7 +7,12 @@ set -e
 PROJECT_ID=${GCP_PROJECT_ID:-"fan-hq"}
 REGION=${GCP_REGION:-"asia-south1"}
 SERVICE_NAME="fanhq-backend"
-IMAGE="gcr.io/${PROJECT_ID}/${SERVICE_NAME}"
+ARTIFACT_REPO="fanhq-repo"
+
+echo "📂 Ensuring Artifact Registry repository exists..."
+gcloud artifacts repositories create "${ARTIFACT_REPO}" --repository-format=docker --location="${REGION}" --description="FanHQ Docker repo" --project="${PROJECT_ID}" 2>/dev/null || true
+
+IMAGE="${REGION}-docker.pkg.dev/${PROJECT_ID}/${ARTIFACT_REPO}/${SERVICE_NAME}"
 
 echo "📦 Building Docker image..."
 docker build -t "${IMAGE}" .
@@ -20,6 +25,7 @@ gcloud run deploy "${SERVICE_NAME}" \
   --image="${IMAGE}" \
   --platform=managed \
   --region="${REGION}" \
+  --project="${PROJECT_ID}" \
   --allow-unauthenticated \
   --set-env-vars="GEMINI_API_KEY=${GEMINI_API_KEY}" \
   --service-account="${SERVICE_ACCOUNT:-}" \
@@ -32,6 +38,7 @@ gcloud run deploy "${SERVICE_NAME}" \
 SERVICE_URL=$(gcloud run services describe "${SERVICE_NAME}" \
   --platform=managed \
   --region="${REGION}" \
+  --project="${PROJECT_ID}" \
   --format="value(status.url)")
 
 echo ""
